@@ -13,11 +13,14 @@ import me.rexsystems.rexTags.tag.TagListener;
 import me.rexsystems.rexTags.tag.TagManager;
 import me.rexsystems.rexTags.tag.TagStore;
 import me.rexsystems.rexTags.util.SchedulerUtils;
+import org.bstats.bukkit.Metrics;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class RexTags extends JavaPlugin {
+
+    private static final int BSTATS_PLUGIN_ID = 36010;
 
     private ConfigManager configManager;
     private TagManager tags;
@@ -29,6 +32,7 @@ public final class RexTags extends JavaPlugin {
     public void onEnable() {
         this.configManager = new ConfigManager(this);
         this.configManager.load();
+        new Metrics(this, BSTATS_PLUGIN_ID);
         this.tags = new TagManager(this, new TagStore(this));
         this.actions = new TagActions(this);
         this.tags.registerPermissions();
