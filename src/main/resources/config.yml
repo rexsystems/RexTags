@@ -1,0 +1,213 @@
+config-version: 1
+
+settings:
+  # On join, drop the active tag if it was removed from this file or the player lost it.
+  recheck-on-join: true
+  # Switch to a tag right after buying it.
+  select-on-buy: true
+  # In the menu, buying needs a second click on the same tag.
+  confirm-purchase: true
+
+# PlaceholderAPI output, for chat plugins, scoreboards and TAB.
+placeholder:
+  # Wraps %rextags_tag%. {tag} is the tag. With no active tag the placeholder is empty,
+  # so the space here never shows on its own.
+  format: "{tag} "
+  # legacy      - & codes, hex as &#rrggbb (TAB, EssentialsX Chat and most chat plugins)
+  # section     - § codes, hex as §x§r§r§g§g§b§b
+  # minimessage - MiniMessage, for chat plugins that read it
+  # plain       - text only
+  style: legacy
+  # End the tag with a reset code, so its color does not run into the player's name.
+  reset-after: true
+
+# Built-in chat support, only for servers without a chat plugin.
+# If your chat plugin shows %rextags_tag%, leave this off, or the tag shows twice.
+chat:
+  enabled: false
+  # Put in front of the chat line. MiniMessage.
+  format: "{tag} "
+
+tab:
+  # Hook into TAB when it is installed.
+  enabled: true
+  # Register %rextags_tag%, %rextags_display% and %rextags_id% straight in TAB,
+  # so they work in TAB's groups.yml without PlaceholderAPI.
+  placeholders: true
+  # Show the tag after the name above the player's head, through TAB's API.
+  # RexTags only ever sets suffixes, so it never fights RexGlows over the prefix.
+  # {original} is the player's normal TAB suffix.
+  nametag-suffix:
+    enabled: false
+    format: "{original} {tag}"
+  # Show the tag after the name in the tab list, through TAB's API.
+  tablist-suffix:
+    enabled: false
+    format: "{original} {tag}"
+
+gui:
+  rows: 6
+  # {page} and {pages} work here.
+  title: "<dark_gray>Tags <gray>({page}/{pages})"
+  filler: BLACK_STAINED_GLASS_PANE
+  # Slots that show tags. Ranges like "10-16" work.
+  tag-slots: ["10-16", "19-25", "28-34", "37-43"]
+  # Item for a tag that sets no material.
+  default-material: NAME_TAG
+  # Item for locked tags. Leave empty to use the tag's own item.
+  locked-material: GRAY_DYE
+  # {tag}, {id} and {price} work in the name and lore. A line with only {description} becomes the tag's description.
+  item-name: "{tag}"
+  selected-lore:
+    - "{description}"
+    - ""
+    - "<green>Selected"
+  unlocked-lore:
+    - "{description}"
+    - ""
+    - "<yellow>Click to use this tag"
+  buyable-lore:
+    - "{description}"
+    - ""
+    - "<gray>Price: <gold>{price}"
+    - "<yellow>Click to buy"
+  confirm-lore:
+    - "{description}"
+    - ""
+    - "<gray>Price: <gold>{price}"
+    - "<green>Click again to confirm"
+  locked-lore:
+    - "{description}"
+    - ""
+    - "<red>Locked"
+  previous:
+    slot: 45
+    material: ARROW
+    name: "<gray>Previous page"
+  next:
+    slot: 53
+    material: ARROW
+    name: "<gray>Next page"
+  clear:
+    slot: 49
+    material: BARRIER
+    name: "<red>Remove tag"
+    lore:
+      - "<gray>Show no tag."
+  # Set slot to -1 to hide a button.
+  close:
+    slot: -1
+    material: OAK_DOOR
+    name: "<gray>Close"
+
+# Every tag. The key is the tag's id, used in commands and saved data (a-z, 0-9, _ and -).
+#   display     - MiniMessage. &-codes and &#rrggbb hex work too
+#   description - lines in the menu
+#   permission  - unlocks the tag. Default: rextags.tag.<id>. rextags.tag.* unlocks every tag
+#   price       - Vault money. 0 means it cannot be bought, only unlocked by permission
+#   free        - true unlocks it for everyone
+#   material    - item in the menu
+#   hidden      - true hides it from the menu until the player has it
+#   enabled     - false removes it without deleting it
+tags:
+  member:
+    display: "<gray>[Member]"
+    description:
+      - "<gray>A tag for everyone."
+    free: true
+    material: PAPER
+  vip:
+    display: "<gold>[VIP]"
+    description:
+      - "<gray>For VIP ranks."
+    material: GOLD_INGOT
+  mvp:
+    display: "<aqua><bold>[MVP]</bold>"
+    description:
+      - "<gray>For MVP ranks."
+    material: DIAMOND
+  pvp:
+    display: "<red>[⚔ PvP]"
+    description:
+      - "<gray>For fighters."
+    price: 5000
+    material: IRON_SWORD
+  builder:
+    display: "<green>[Builder]"
+    description:
+      - "<gray>For people who build."
+    price: 5000
+    material: BRICKS
+  miner:
+    display: "<#8b5a2b>[⛏ Miner]"
+    description:
+      - "<gray>For people who dig."
+    price: 7500
+    material: IRON_PICKAXE
+  rich:
+    display: "<gradient:#ffd700:#ffa500>[$ Rich]</gradient>"
+    description:
+      - "<gray>Show off your money."
+    price: 100000
+    material: GOLD_BLOCK
+  legend:
+    display: "<gradient:#ff5555:#aa00ff>[Legend]</gradient>"
+    description:
+      - "<gray>Only from the store or an admin."
+    material: NETHER_STAR
+  staff:
+    display: "<dark_red>[Staff]"
+    description:
+      - "<gray>Staff only."
+    permission: rextags.tag.staff
+    hidden: true
+    material: SHIELD
+
+messages:
+  prefix: "<gray>[<gold>Tags</gold>]</gray> "
+  help-header: "<prefix><white>RexTags"
+  help:
+    - "<gray>/tags <dark_gray>- <gray>open the tag menu"
+    - "<gray>/tags <tag> <dark_gray>- <gray>use a tag"
+    - "<gray>/tags off <dark_gray>- <gray>show no tag"
+    - "<gray>/tags buy <tag> <dark_gray>- <gray>buy a tag"
+    - "<gray>/tags list <dark_gray>- <gray>tags you have"
+  admin-help:
+    - "<gray>/tags give <player> <tag> <dark_gray>- <gray>unlock a tag for a player"
+    - "<gray>/tags take <player> <tag> <dark_gray>- <gray>take a given or bought tag back"
+    - "<gray>/tags force <player> <tag|off> <dark_gray>- <gray>set a player's active tag"
+    - "<gray>/tags reload <dark_gray>- <gray>reload the config"
+  no-permission: "<prefix><red>You do not have permission."
+  players-only: "<prefix><red>Only a player can do that."
+  reload: "<prefix><green>RexTags reloaded with <white>{count}</white> tags."
+  unknown-tag: "<prefix><gray>Unknown tag <white>{input}<gray>. Try <white>/tags list<gray>."
+  tag-locked: "<prefix><red>You do not have the {tag} <red>tag."
+  tag-buyable: "<prefix><gray>You can buy {tag} <gray>for <gold>{price}<gray> with <white>/tags buy {id}<gray>."
+  selected: "<prefix><gray>Your tag is now {tag}<gray>."
+  already-selected: "<prefix><gray>You already use {tag}<gray>."
+  cleared: "<prefix><gray>You no longer show a tag."
+  already-none: "<prefix><gray>You do not show a tag."
+  list: "<prefix><gray>Your tags (<white>{count}<gray>/<white>{total}<gray>): {tags}"
+  list-none: "<prefix><gray>You have no tags yet. Open <white>/tags<gray> to see them."
+  list-separator: "<dark_gray>, "
+  set-usage: "<prefix><gray>Use <white>/tags set <tag><gray>."
+  buy-usage: "<prefix><gray>Use <white>/tags buy <tag><gray>."
+  buy-success: "<prefix><green>You bought {tag} <green>for <gold>{price}<green>."
+  buy-already-owned: "<prefix><gray>You already have {tag}<gray>."
+  buy-not-for-sale: "<prefix><gray>{tag} <gray>cannot be bought."
+  buy-no-economy: "<prefix><red>Buying tags is not available right now."
+  buy-not-enough: "<prefix><red>{tag} <red>costs <gold>{price}<red>. You have <gold>{balance}<red>."
+  buy-failed: "<prefix><red>The payment for {tag} <red>did not go through."
+  player-not-found: "<prefix><gray>No online player named <white>{input}<gray>."
+  give-usage: "<prefix><gray>Use <white>/tags give <player> <tag><gray>."
+  give-done: "<prefix><gray>Gave {tag} <gray>to <white>{player}<gray>."
+  give-already: "<prefix><white>{player} <gray>already has {tag} <gray>from a purchase or a give."
+  give-received: "<prefix><gray>You got the {tag} <gray>tag. Open <white>/tags<gray> to use it."
+  take-usage: "<prefix><gray>Use <white>/tags take <player> <tag><gray>."
+  take-done: "<prefix><gray>Took {tag} <gray>from <white>{player}<gray>."
+  take-missing: "<prefix><white>{player} <gray>did not buy or get {tag}<gray>. Tags from permissions are not touched."
+  force-usage: "<prefix><gray>Use <white>/tags force <player> <tag|off><gray>."
+  force-done: "<prefix><white>{player} <gray>now shows {tag}<gray>."
+  force-off: "<prefix><white>{player} <gray>no longer shows a tag."
+  forced: "<prefix><gray>Your tag was set to {tag}<gray>."
+  forced-off: "<prefix><gray>Your tag was removed."
