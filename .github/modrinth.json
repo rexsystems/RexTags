@@ -1,0 +1,10 @@
+{
+  "title": "RexTags",
+  "slug": "rextags",
+  "summary": "Chat tags for Paper, Purpur and Folia. Pick a tag in a menu or with /tags. Unlock with permissions or Vault money; shows in chat, TAB and PlaceholderAPI.",
+  "categories": [
+    "social",
+    "decoration"
+  ],
+  "min_game_version": "1.21"
+}
