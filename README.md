@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".github/icon.png" alt="RexTags logo" width="128">
+</p>
+
 # RexTags
 
 Chat tags for Paper, Purpur, and Folia. Players pick a tag in a menu or with `/tags`. Tags are unlocked with permissions or bought with Vault money, and they show in chat, TAB, and anything else that reads PlaceholderAPI.
