@@ -1,0 +1,27 @@
+{
+  "name": "RexTags",
+  "repo": "rexsystems/RexTags",
+  "description": "Chat tags with a menu, Vault purchases, PlaceholderAPI and TAB support",
+  "category": "chat",
+  "keywords": [
+    "tags",
+    "titles",
+    "prefix",
+    "chat",
+    "cosmetic"
+  ],
+  "tags": [
+    "SUPPORTS_FOLIA"
+  ],
+  "files": [
+    {
+      "glob": "target/*.jar",
+      "platforms": [
+        "PAPER"
+      ]
+    }
+  ],
+  "min_versions": {
+    "PAPER": "1.21"
+  }
+}
